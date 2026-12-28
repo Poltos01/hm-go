@@ -22,9 +22,11 @@
 <script>
 (function () {
   var st = document.getElementById("st");
-  var tok = new URLSearchParams(location.search).get("token") || "";
+  // токен берём из #token=… (фрагмент не уходит на GitHub); ?token= — для старых ссылок
+  var tok = new URLSearchParams(location.hash.slice(1)).get("token") ||
+            new URLSearchParams(location.search).get("token") || "";
   if (!tok) {
-    st.innerHTML = "В ссылке нет <code>token=…</code> — открой ярлык с телефона ещё раз (ссылка с токеном приходит в Telegram).";
+    st.innerHTML = "В ссылке нет <code>#token=…</code> — открой ярлык с телефона ещё раз (ссылка с токеном приходит в Telegram).";
     return;
   }
   function load() {
